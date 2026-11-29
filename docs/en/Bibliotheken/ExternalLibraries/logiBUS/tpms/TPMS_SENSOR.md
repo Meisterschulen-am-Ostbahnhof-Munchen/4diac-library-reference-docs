@@ -1,0 +1,60 @@
+# TPMS_SENSOR
+
+![TPMS_SENSOR](./TPMS_SENSOR.svg)
+
+* * * * * * * * * *
+
+## Introduction
+
+Description from the comment of the type: Values of one BLE tire pressure sensor (Clover format)
+
+Package: `logiBUS::tpms`
+
+## Behavior
+
+One tire pressure sensor. Inputs `QI` and `ID` (6 hex digits from the sticker, e.g. `215338`). Outputs `QO`, `STATUS`, `Pressure` (UDINT, Pa relative to ambient, unpressurized 0 or 1000), `Temp` (REAL, °C), `Battery` (USINT, %), `Leak`, `RSSI` and `Age` (TIME since the last packet). `IND` comes with every packet of the sensor. After `INIT`, `QO` means "registered", with `CNF`/`IND` it means "valid values". The timeout is up to the application, at least 60 s, because pauses of 40 to 50 s were observed. The MAC of the sensor is `8x:EA:CA` plus the sticker with `x` = first digit minus 1, example `215338` gives `81:EA:CA:21:53:38`.
+
+Limits: at most 8 TPMS blocks with `IND` at the same time (`TPMS_SENSOR` and `TPMS_LEARN` together), beyond that `STATUS` reports "more than 8 TPMS FBs with IND". At most 16 registered sensors.
+
+Minimum firmware: The ELF only loads with a firmware that contains the host tables from state `c95b7662` (not built yet). With older firmware it does not load because of missing symbols. Runtime prerequisites: license `FEATURE_BLE_TPMS` and BLE switched on, see [BLE and license check](https://ms-muc-docs.de). 
+
+The statements come from the firmware development. The block is developed, the ELFs are built, nothing is tested on hardware.
+
+## Interface structure
+
+### **Event inputs**
+
+-   **INIT** (Type: `EInit`): Service Initialization, registers the sensor ID (with data: `QI`, `ID`)
+-   **REQ** (Type: `Event`): Read the last values (with data: `QI`)
+
+### **Event outputs**
+
+-   **INITO** (Type: `EInit`): Initialization Confirm (with data: `QO`, `STATUS`)
+-   **CNF** (Type: `Event`): Last values read (with data: `QO`, `STATUS`, `Pressure`, `Temp`, `Battery`, `Leak`, `RSSI`, `Age`)
+-   **IND** (Type: `Event`): New packet of the sensor or change of the state (with data: `QO`, `STATUS`, `Pressure`, `Temp`, `Battery`, `Leak`, `RSSI`, `Age`)
+
+### **Data inputs**
+
+-   **QI** (Type: `BOOL`): Event Input Qualifier
+-   **ID** (Type: `STRING`): Label of the sensor, 6 hex digits, e.g. 215338
+
+### **Data outputs**
+
+-   **QO** (Type: `BOOL`): Service Qualifier
+-   **STATUS** (Type: `STRING`): Service Status
+-   **Pressure** (Type: `UDINT`): Pressure in Pa relative to the ambient
+-   **Temp** (Type: `REAL`): Temperature in degC
+-   **Battery** (Type: `USINT`): Battery 0..100 %
+-   **Leak** (Type: `BOOL`): Leak reported by the sensor
+-   **RSSI** (Type: `SINT`): Signal strength of the last packet in dBm
+-   **Age** (Type: `TIME`): Time since the last packet
+
+### **Adapters (sockets)**
+
+None.
+
+### **Adapters (plugs)**
+
+None.
+
+Note: This page was generated from the type definition (`TPMS_SENSOR.fbt`) and only shows the interface. A detailed description of the behavior is still missing.
