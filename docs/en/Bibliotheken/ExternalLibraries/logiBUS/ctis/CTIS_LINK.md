@@ -14,7 +14,7 @@ Package: `logiBUS::ctis`
 
 Service block with `INIT`/`INITO` (`QI`, `QO`, `STATUS`) and the plug `CTIS` (adapter `ACTIS`). `QO` = TRUE when `[ctis_link] enabled = 1` is set in `functionalities.ini`. `STATUS`: `OK`, `own control function not on the bus yet` or `disabled ([ctis_link] enabled = 1 in functionalities.ini)`. Typical wiring: `CTIS_LINK.CTIS` to `CTIS_LINK_SPLIT.CTIS`.
 
-Minimum firmware: first build from LOGIBUS `1d4e89a5`, plus `make_elf_libs` (host table with `ctis_link_*`). The firmware development names the build as soon as it exists. State according to the firmware development: developed and committed (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `ac8dc8da4`), not built yet and not tested on hardware. See [CTIS coupling](https://ms-muc-docs.de).
+Minimum firmware: `b-276-ga607c6f4` (v0.27-alpha-b-276-ga607c6f4). With older firmware the ELF does not load because the symbols `ctis_link_*` are missing. State according to the firmware development: developed and committed (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `ac8dc8da4`), firmware built, not tested on hardware.
 
 ## Interface structure
 

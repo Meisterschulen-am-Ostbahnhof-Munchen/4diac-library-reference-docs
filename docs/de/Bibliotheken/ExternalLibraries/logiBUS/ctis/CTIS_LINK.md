@@ -14,7 +14,7 @@ Paket: `logiBUS::ctis`
 
 Service-Baustein mit `INIT`/`INITO` (`QI`, `QO`, `STATUS`) und dem Plug `CTIS` (Adapter `ACTIS`). `QO` = TRUE, wenn `[ctis_link] enabled = 1` in der `functionalities.ini` steht. `STATUS`: `OK`, `own control function not on the bus yet` oder `disabled ([ctis_link] enabled = 1 in functionalities.ini)`. Typische Verdrahtung: `CTIS_LINK.CTIS` mit `CTIS_LINK_SPLIT.CTIS`.
 
-Mindest-Firmware: erster Build ab LOGIBUS `1d4e89a5`, dazu `make_elf_libs` (Host-Tabelle mit `ctis_link_*`). Den Build nennt die Firmware-Entwicklung, sobald er da ist. Stand laut Firmware-Entwicklung: entwickelt und committet (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `ac8dc8da4`), noch nicht gebaut und auf Hardware nicht getestet.
+Mindest-Firmware: `b-276-ga607c6f4` (v0.27-alpha-b-276-ga607c6f4). Mit älterer Firmware lädt die ELF nicht, weil die Symbole `ctis_link_*` fehlen. Stand laut Firmware-Entwicklung: entwickelt und committet (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `ac8dc8da4`), Firmware gebaut, auf Hardware nicht getestet.
 
 ## Schnittstellenstruktur
 
