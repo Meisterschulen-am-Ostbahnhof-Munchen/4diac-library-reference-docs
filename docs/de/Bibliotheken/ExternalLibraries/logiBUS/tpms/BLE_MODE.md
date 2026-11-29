@@ -16,7 +16,7 @@ Paket: `logiBUS::tpms`
 
 Grenzen: `WIFI_*` mit `IND` und `BLE_MODE` teilen sich zusammen 8 Plätze, darüber meldet `STATUS` „more than 8 WiFi/BLE FBs with IND“.
 
-Mindest-Firmware: Die ELF lädt erst mit einer Firmware, die die Host-Tabellen ab Stand `c95b7662` enthält (noch nicht gebaut). Mit älterer Firmware lädt sie wegen fehlender Symbole nicht.
+Mindest-Firmware: `b-266-g5494b8ae` (v0.27-alpha-b-266-g5494b8ae), der erste Build mit den Host-Tabellen aus `c95b7662`. Mit `b-254` oder älter lädt die ELF nicht, weil 14 Symbole fehlen (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`).
 
 Die Angaben stammen von der Firmware-Entwicklung. Der Baustein ist entwickelt, die ELFs sind gebaut, auf Hardware ist nichts getestet.
 

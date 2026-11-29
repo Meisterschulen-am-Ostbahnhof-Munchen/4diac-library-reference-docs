@@ -16,7 +16,7 @@ Package: `logiBUS::tpms`
 
 Limits: `WIFI_*` with `IND` and `BLE_MODE` share 8 slots together, beyond that `STATUS` reports "more than 8 WiFi/BLE FBs with IND".
 
-Minimum firmware: The ELF only loads with a firmware that contains the host tables from state `c95b7662` (not built yet). With older firmware it does not load because of missing symbols. Runtime prerequisites: license `FEATURE_BLE_TPMS` and BLE switched on. 
+Minimum firmware: `b-266-g5494b8ae` (v0.27-alpha-b-266-g5494b8ae), the first build with the host tables from `c95b7662`. With `b-254` or older the ELF does not load because 14 symbols are missing (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`). Runtime prerequisites: license `FEATURE_BLE_TPMS` and BLE switched on. 
 
 The statements come from the firmware development. The block is developed, the ELFs are built, nothing is tested on hardware.
 
