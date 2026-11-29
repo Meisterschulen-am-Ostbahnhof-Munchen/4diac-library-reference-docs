@@ -14,7 +14,7 @@ Package: `logiBUS::ctis`
 
 Adapter between firmware and application. From the firmware to the application: `PEER` (`Online1/2`, `SA1/2`, `DevClass1/2`, `Compressor1/2`, `PumpUp1/2`, `PumpDown1/2`, `DiagPage1/2`, `VtActivated1/2`) and `RCMD` (`RCommand` 1..3, `RSlot` 1/2). From the application to the firmware: `SET` (`Compressor`, `PumpUp`, `PumpDown`, `DiagPage`, `VtActivated`, sent every 200 ms) and `CMD` (`Command` 1..3, sent once).
 
-Minimum firmware: first build from LOGIBUS `1d4e89a5`, plus `make_elf_libs` (host table with `ctis_link_*`). The firmware development names the build as soon as it exists. State according to the firmware development: developed and committed (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `ac8dc8da4`), not built yet and not tested on hardware. See [CTIS coupling](https://ms-muc-docs.de).
+Minimum firmware: `b-276-ga607c6f4` (v0.27-alpha-b-276-ga607c6f4). With older firmware the ELF does not load because the symbols `ctis_link_*` are missing. State according to the firmware development: developed and committed (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `ac8dc8da4`), firmware built, not tested on hardware.
 
 ## Interface structure
 
