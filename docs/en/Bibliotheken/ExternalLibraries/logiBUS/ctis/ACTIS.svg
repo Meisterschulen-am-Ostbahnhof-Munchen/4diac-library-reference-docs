@@ -132,7 +132,7 @@
 
     <polygon points="1.5,191.0 6.5,196.0 1.5,201.0" fill="#18519E"/>
     <text x="9.5" y="197.0" font-family="TGL, 'Times New Roman', Times, serif" font-size="14"
-          fill="#000000" dominant-baseline="middle">Cmd</text>
+          fill="#000000" dominant-baseline="middle">Command</text>
 
     <polygon points="225.70000000000002,91.0 230.70000000000002,96.0 225.70000000000002,101.0" fill="#A3B08F"/>
     <text x="222.70000000000002" y="97.0" font-family="TGL, 'Times New Roman', Times, serif" font-size="14"
@@ -200,7 +200,7 @@
 
     <polygon points="225.70000000000002,411.0 230.70000000000002,416.0 225.70000000000002,421.0" fill="#18519E"/>
     <text x="222.70000000000002" y="417.0" font-family="TGL, 'Times New Roman', Times, serif" font-size="14"
-          fill="#000000" text-anchor="end" dominant-baseline="middle">RCmd</text>
+          fill="#000000" text-anchor="end" dominant-baseline="middle">RCommand</text>
 
     <polygon points="225.70000000000002,431.0 230.70000000000002,436.0 225.70000000000002,441.0" fill="#18519E"/>
     <text x="222.70000000000002" y="437.0" font-family="TGL, 'Times New Roman', Times, serif" font-size="14"
