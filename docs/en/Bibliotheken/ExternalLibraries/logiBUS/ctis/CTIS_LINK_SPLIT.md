@@ -14,19 +14,19 @@ Package: `logiBUS::ctis`
 
 Composite with the socket `CTIS`. It brings out all adapter events and data as normal pins. Typical wiring: `CTIS_LINK.CTIS` to `CTIS_LINK_SPLIT.CTIS`.
 
-Minimum firmware: first build from LOGIBUS `1d4e89a5`, plus `make_elf_libs` (host table with `ctis_link_*`). The firmware development names the build as soon as it exists. State according to the firmware development: developed and committed (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `98f0ac2da`), not built yet and not tested on hardware. See [CTIS coupling](https://ms-muc-docs.de).
+Minimum firmware: first build from LOGIBUS `1d4e89a5`, plus `make_elf_libs` (host table with `ctis_link_*`). The firmware development names the build as soon as it exists. State according to the firmware development: developed and committed (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `ac8dc8da4`), not built yet and not tested on hardware. See [CTIS coupling](https://ms-muc-docs.de).
 
 ## Interface structure
 
 ### **Event inputs**
 
 -   **SET** (Type: `Event`): own state, sent every 200 ms (with data: `Compressor`, `PumpUp`, `PumpDown`, `DiagPage`, `VtActivated`)
--   **CMD** (Type: `Event`): command to the partners, sent once (with data: `Cmd`)
+-   **CMD** (Type: `Event`): command to the partners, sent once (with data: `Command`)
 
 ### **Event outputs**
 
 -   **PEER** (Type: `Event`): state of the two partners changed (with data: `Online1`, `SA1`, `DevClass1`, `Compressor1`, `PumpUp1`, `PumpDown1`, `DiagPage1`, `VtActivated1`, `Online2`, `SA2`, `DevClass2`, `Compressor2`, `PumpUp2`, `PumpDown2`, `DiagPage2`, `VtActivated2`)
--   **RCMD** (Type: `Event`): a partner sent a command that passed the checks (edge, both VT activated, TAN) (with data: `RCmd`, `RSlot`)
+-   **RCMD** (Type: `Event`): a partner sent a command that passed the checks (edge, both VT activated, TAN) (with data: `RCommand`, `RSlot`)
 
 ### **Data inputs**
 
@@ -35,7 +35,7 @@ Minimum firmware: first build from LOGIBUS `1d4e89a5`, plus `make_elf_libs` (hos
 -   **PumpDown** (Type: `BOOL`): own valve DOWN (field) active
 -   **DiagPage** (Type: `BOOL`): on the configuration page, the partner follows
 -   **VtActivated** (Type: `BOOL`): own VT client active; commands only pass when both sides have it
--   **Cmd** (Type: `USINT`): command to the partners: 1 = street, 2 = field, 3 = stop
+-   **Command** (Type: `USINT`): command to the partners: 1 = street, 2 = field, 3 = stop
 
 ### **Data outputs**
 
@@ -55,7 +55,7 @@ Minimum firmware: first build from LOGIBUS `1d4e89a5`, plus `make_elf_libs` (hos
 -   **PumpDown2** (Type: `BOOL`): partner 2: valve DOWN active
 -   **DiagPage2** (Type: `BOOL`): partner 2 is on the configuration page
 -   **VtActivated2** (Type: `BOOL`): partner 2: VT client active
--   **RCmd** (Type: `USINT`): accepted command of a partner: 1 = street, 2 = field, 3 = stop
+-   **RCommand** (Type: `USINT`): accepted command of a partner: 1 = street, 2 = field, 3 = stop
 -   **RSlot** (Type: `USINT`): partner that sent it: 1 or 2
 
 ### **Adapters (sockets)**
