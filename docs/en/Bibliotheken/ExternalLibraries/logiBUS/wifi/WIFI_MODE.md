@@ -14,7 +14,9 @@ Package: `logiBUS::wifi`
 
 `Mode`: 0 = off, 1 = STA, 2 = AP, 3 = APSTA. `Save` writes to `wlan.ini`. Modes 2 and 3 are rejected with "AP + BLE unstable (Espressif C1), switch BLE off first" while BLE is on. A mode change disconnects an IDE connection that runs over the same WiFi.
 
-On boards without WiFi (P4) `QO` = FALSE and `STATUS` reads "no WiFi on this board". The statements come from the firmware development, the block is built and not tested on hardware.
+On boards without WiFi (P4) `QO` = FALSE and `STATUS` reads "no WiFi on this board". Minimum firmware: from b-254 (`g995b6b3d`). At most 8 `WIFI_*` blocks with `IND` together with `BLE_MODE`, beyond that `STATUS` reports "more than 8 WiFi/BLE FBs with IND".
+
+The statements come from the firmware development, the block is built and not tested on hardware.
 
 ## Interface structure
 

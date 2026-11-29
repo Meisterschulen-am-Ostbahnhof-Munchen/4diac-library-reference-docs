@@ -14,7 +14,11 @@ Package: `logiBUS::wifi`
 
 `CONNECT` and `DISCONNECT` with `SSID`, `Password` and `Save`. A `DISCONNECT` disconnects an IDE connection that runs over the same WiFi.
 
-On boards without WiFi (P4) `QO` = FALSE and `STATUS` reads "no WiFi on this board". The statements come from the firmware development, the block is built and not tested on hardware.
+On boards without WiFi (P4) `QO` = FALSE and `STATUS` reads "no WiFi on this board". Minimum firmware: from b-254 (`g995b6b3d`). At most 8 `WIFI_*` blocks with `IND` together with `BLE_MODE`, beyond that `STATUS` reports "more than 8 WiFi/BLE FBs with IND".
+
+Behavior of the WiFi firmware (built, not tested on hardware): The boot does not block if no access point is reachable in STA mode, forte starts immediately. The STA reconnects endlessly, with pauses growing from 5 s up to 60 s. SNTP starts only after the IP assignment. WiFi passwords do not appear in the log.
+
+The statements come from the firmware development, the block is built and not tested on hardware.
 
 ## Interface structure
 

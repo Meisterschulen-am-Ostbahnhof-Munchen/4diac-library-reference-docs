@@ -14,7 +14,9 @@ Package: `logiBUS::wifi`
 
 `REQ` starts the scan, `IND` reports the end, `GET` reads the hit with the index. `Auth` corresponds to `wifi_auth_mode_t`.
 
-On boards without WiFi (P4) `QO` = FALSE and `STATUS` reads "no WiFi on this board". The statements come from the firmware development, the block is built and not tested on hardware.
+On boards without WiFi (P4) `QO` = FALSE and `STATUS` reads "no WiFi on this board". Minimum firmware: from b-254 (`g995b6b3d`). At most 8 `WIFI_*` blocks with `IND` together with `BLE_MODE`, beyond that `STATUS` reports "more than 8 WiFi/BLE FBs with IND".
+
+The statements come from the firmware development, the block is built and not tested on hardware.
 
 ## Interface structure
 

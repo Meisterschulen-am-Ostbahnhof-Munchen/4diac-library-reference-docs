@@ -14,7 +14,11 @@ Paket: `logiBUS::wifi`
 
 `CONNECT` und `DISCONNECT` mit `SSID`, `Password` und `Save`. Ein `DISCONNECT` trennt eine IDE-Verbindung, die über dasselbe WLAN läuft.
 
-Auf Boards ohne WLAN (P4) ist `QO` = FALSE und `STATUS` lautet „no WiFi on this board“. Die Angaben stammen von der Firmware-Entwicklung, der Baustein ist gebaut und auf Hardware nicht getestet.
+Auf Boards ohne WLAN (P4) ist `QO` = FALSE und `STATUS` lautet „no WiFi on this board“. Mindest-Firmware: ab b-254 (`g995b6b3d`). Höchstens 8 Bausteine `WIFI_*` mit `IND` zusammen mit `BLE_MODE`, darüber meldet `STATUS` „more than 8 WiFi/BLE FBs with IND“.
+
+Verhalten der WLAN-Firmware (gebaut, nicht auf Hardware getestet): Der Boot blockiert nicht, wenn im STA-Modus kein Access Point erreichbar ist, forte startet sofort. Die STA verbindet endlos neu, mit Pausen von 5 s steigend bis 60 s. SNTP startet erst nach der IP-Zuteilung. WLAN-Passwörter stehen nicht im Log.
+
+Die Angaben stammen von der Firmware-Entwicklung, der Baustein ist gebaut und auf Hardware nicht getestet.
 
 ## Schnittstellenstruktur
 
