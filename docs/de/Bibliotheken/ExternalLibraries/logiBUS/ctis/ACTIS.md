@@ -14,7 +14,7 @@ Paket: `logiBUS::ctis`
 
 Adapter zwischen Firmware und Anwendung. Von der Firmware zur Anwendung: `PEER` (`Online1/2`, `SA1/2`, `DevClass1/2`, `Compressor1/2`, `PumpUp1/2`, `PumpDown1/2`, `DiagPage1/2`, `VtActivated1/2`) und `RCMD` (`RCommand` 1..3, `RSlot` 1/2). Von der Anwendung zur Firmware: `SET` (`Compressor`, `PumpUp`, `PumpDown`, `DiagPage`, `VtActivated`, alle 200 ms gesendet) und `CMD` (`Command` 1..3, einmal gesendet).
 
-Mindest-Firmware: erster Build ab LOGIBUS `1d4e89a5`, dazu `make_elf_libs` (Host-Tabelle mit `ctis_link_*`). Den Build nennt die Firmware-Entwicklung, sobald er da ist. Stand laut Firmware-Entwicklung: entwickelt und committet (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `ac8dc8da4`), noch nicht gebaut und auf Hardware nicht getestet.
+Mindest-Firmware: `b-276-ga607c6f4` (v0.27-alpha-b-276-ga607c6f4). Mit älterer Firmware lädt die ELF nicht, weil die Symbole `ctis_link_*` fehlen. Stand laut Firmware-Entwicklung: entwickelt und committet (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 `ac8dc8da4`), Firmware gebaut, auf Hardware nicht getestet.
 
 ## Schnittstellenstruktur
 
