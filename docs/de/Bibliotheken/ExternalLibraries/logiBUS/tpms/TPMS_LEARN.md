@@ -18,6 +18,10 @@ Grenzen: Zusammen mit `TPMS_SENSOR` höchstens 8 TPMS-Bausteine mit `IND`, darü
 
 Mindest-Firmware: `b-266-g5494b8ae` (v0.27-alpha-b-266-g5494b8ae), der erste Build mit den Host-Tabellen aus `c95b7662`. Mit `b-254` oder älter lädt die ELF nicht, weil 14 Symbole fehlen (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`).
 
+**Sysgration (BSE-09T):** Diese Sensoren brauchen kein Anlernen, sie werden direkt über `TPMS_SENSOR` mit ihrem Etikett (5 Hex-Ziffern) angemeldet.
+
+Sysgration-Sensoren (BSE-09T) erkennt die Firmware ab `v0.27-alpha-b-290-gb8d76719`. Eine ältere Firmware kennt nur Clover-Sensoren.
+
 Die Angaben stammen von der Firmware-Entwicklung. Der Baustein ist entwickelt, die ELFs sind gebaut, auf Hardware ist nichts getestet.
 
 ## Schnittstellenstruktur
