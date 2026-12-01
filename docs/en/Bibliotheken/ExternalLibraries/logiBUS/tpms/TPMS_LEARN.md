@@ -16,7 +16,11 @@ Package: `logiBUS::tpms`
 
 Limits: together with `TPMS_SENSOR` at most 8 TPMS blocks with `IND`, beyond that `STATUS` reports "more than 8 TPMS FBs with IND".
 
-Minimum firmware: `b-266-g5494b8ae` (v0.27-alpha-b-266-g5494b8ae), the first build with the host tables from `c95b7662`. With `b-254` or older the ELF does not load because 14 symbols are missing (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`). Runtime prerequisites: license `FEATURE_BLE_TPMS` and BLE switched on. 
+Minimum firmware: `b-266-g5494b8ae` (v0.27-alpha-b-266-g5494b8ae), the first build with the host tables from `c95b7662`. With `b-254` or older the ELF does not load because 14 symbols are missing (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`). Runtime prerequisites: license `FEATURE_BLE_TPMS` and BLE switched on.
+
+**Sysgration (BSE-09T):** These sensors need no teach-in, they are registered directly through `TPMS_SENSOR` with their label (5 hex digits).
+
+The firmware recognizes Sysgration sensors (BSE-09T) from `v0.27-alpha-b-290-gb8d76719` on. An older firmware only knows Clover sensors. 
 
 The statements come from the firmware development. The block is developed, the ELFs are built, nothing is tested on hardware.
 

@@ -6,17 +6,21 @@
 
 ## Einleitung
 
-Beschreibung aus dem Kommentar des Typs: Values of one BLE tire pressure sensor (Clover format)
+Beschreibung aus dem Kommentar des Typs: Values of one BLE tire pressure sensor (Clover or Sysgration)
 
 Paket: `logiBUS::tpms`
 
 ## Verhalten
 
-Ein Reifendrucksensor. Eingänge `QI` und `ID` (6 Hex-Ziffern vom Aufkleber, z. B. `215338`). Ausgänge `QO`, `STATUS`, `Pressure` (UDINT, Pa relativ zur Umgebung, drucklos 0 oder 1000), `Temp` (REAL, °C), `Battery` (USINT, %), `Leak`, `RSSI` und `Age` (TIME seit dem letzten Paket). `IND` kommt bei jedem Paket des Sensors. Nach `INIT` bedeutet `QO` „angemeldet“, bei `CNF`/`IND` bedeutet `QO` „gültige Werte“. Die Zeitüberschreitung macht die Anwendung, mindestens 60 s, weil Pausen von 40 bis 50 s beobachtet wurden. Die MAC des Sensors ist `8x:EA:CA` plus Aufkleber mit `x` = erste Ziffer minus 1, Beispiel `215338` ergibt `81:EA:CA:21:53:38`.
+Ein Reifendrucksensor. Eingänge `QI` und `ID` (das Etikett des Sensors: Clover 6 Hex-Ziffern, z. B. `215338`, die erste Ziffer ist die Radposition; Sysgration 5 Hex-Ziffern, z. B. `0378B`, ohne Radposition). Ausgänge `QO`, `STATUS`, `Pressure` (UDINT, Pa relativ zur Umgebung, drucklos 0 oder 1000), `Temp` (REAL, °C), `Battery` (USINT, %), `Leak`, `RSSI` und `Age` (TIME seit dem letzten Paket). `IND` kommt bei jedem Paket des Sensors. Nach `INIT` bedeutet `QO` „angemeldet“, bei `CNF`/`IND` bedeutet `QO` „gültige Werte“. Die Zeitüberschreitung macht die Anwendung, mindestens 60 s, weil Pausen von 40 bis 50 s beobachtet wurden. Bei Clover ist die MAC des Sensors `8x:EA:CA` plus Aufkleber mit `x` = erste Ziffer minus 1, Beispiel `215338` ergibt `81:EA:CA:21:53:38`.
+
+**Sysgration (BSE-09T):** Ein Anlernen ist nicht nötig. Der Druck kommt in Schritten von 2500 Pa, bei LKW-Sensoren die Temperatur in Schritten von 3 °C. `Battery` ist 255, wenn der Sensor keinen Wert sendet, und 0 bei Batteriefehler. Ein `Leak`-Flag gibt es nicht. Ein Burst kommt etwa alle 10 s. Die Bitbelegung des Pakets ist vertraulich und hier nicht beschrieben. Die Angaben stammen von der Firmware-Entwicklung, von mir nicht geprüft.
 
 Grenzen: höchstens 8 TPMS-Bausteine mit `IND` gleichzeitig (`TPMS_SENSOR` und `TPMS_LEARN` zusammen), darüber meldet `STATUS` „more than 8 TPMS FBs with IND“. Höchstens 16 angemeldete Sensoren.
 
 Mindest-Firmware: `b-266-g5494b8ae` (v0.27-alpha-b-266-g5494b8ae), der erste Build mit den Host-Tabellen aus `c95b7662`. Mit `b-254` oder älter lädt die ELF nicht, weil 14 Symbole fehlen (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`).
+
+Sysgration-Sensoren (BSE-09T) erkennt die Firmware ab `v0.27-alpha-b-290-gb8d76719`. Eine ältere Firmware kennt nur Clover-Sensoren.
 
 Die Angaben stammen von der Firmware-Entwicklung. Der Baustein ist entwickelt, die ELFs sind gebaut, auf Hardware ist nichts getestet.
 
@@ -36,7 +40,7 @@ Die Angaben stammen von der Firmware-Entwicklung. Der Baustein ist entwickelt, d
 ### **Daten-Eingänge**
 
 -   **QI** (Typ: `BOOL`): Event Input Qualifier
--   **ID** (Typ: `STRING`): Label of the sensor, 6 hex digits, e.g. 215338
+-   **ID** (Typ: `STRING`): Label of the sensor: Clover 6 hex digits (215338), Sysgration 5 (0378B)
 
 ### **Daten-Ausgänge**
 
