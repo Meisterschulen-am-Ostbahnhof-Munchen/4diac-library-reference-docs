@@ -6,7 +6,7 @@
 
 `logiBUS_PI_FREQ_ID` ist ein Baustein, der die Frequenz eines Pulseingangs in Hz misst (REAL, Wert direkt am Ausgang `IN`). Gemessen wird wie bei [`logiBUS_PI_SLOW_ID`](logiBUS_PI_SLOW_ID.md) per GPIO-Interrupt, ohne PCNT-Unit. Der IO-Layer misst die Zeit zwischen den Flanken auf die Mikrosekunde genau. Die Event-Queue von FORTE verfälscht den Wert deshalb nicht.
 
-**Mindest-Firmware:** Die neue `logiBUS_io`-ELF braucht die Firmware-Symbole `elf_isr_gpio_period`, `elf_isr_gpio_period_init` und `elf_isr_gpio_period_read`. Mit `v0.27-alpha-b-290-gb8d76719` lädt sie deshalb nicht mehr. Die Build-Nummer der passenden Firmware steht noch nicht fest. Die Bibliothek bleibt bei Version 3.3.0, ab dem nächsten Release braucht also auch `logiBUS_io` 3.3.0 die neue Firmware. Dieser Stand ist auf Hardware nicht getestet, die ELF ist noch nicht gebaut.
+**Mindest-Firmware:** Die neue `logiBUS_io`-ELF braucht die Firmware-Symbole `elf_isr_gpio_period`, `elf_isr_gpio_period_init` und `elf_isr_gpio_period_read`. Mit `v0.27-alpha-b-290-gb8d76719` lädt sie deshalb nicht mehr. Die passende Firmware ist `v0.27-alpha-b-294-gd40aa7d6` oder neuer. Die Bibliothek bleibt bei Version 3.3.0, ab dem nächsten Release braucht also auch `logiBUS_io` 3.3.0 die neue Firmware. Dieser Stand ist auf Hardware nicht getestet. Die ELFs sind laut Firmware-Entwicklung gebaut, von mir nicht geprüft.
 
 ![logiBUS_PI_FREQ_ID](./logiBUS_PI_FREQ_ID.svg)
 
