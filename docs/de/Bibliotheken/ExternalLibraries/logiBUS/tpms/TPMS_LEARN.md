@@ -12,7 +12,7 @@ Paket: `logiBUS::tpms`
 
 ## Verhalten
 
-`REQ` startet das Anlernen für `Seconds` (Vorgabe 60, höchstens 600, 0 = Stopp). Währenddessen läuft der Scan ohne Filter, danach setzt sich der Filter von selbst wieder. `IND` kommt bei jedem neuen unbekannten Sensor und am Ende des Anlernens. `GET` mit Index liefert `Count`, `ID`, `Pressure`, `Battery` und `RSSI`. In der Anlernliste stehen höchstens 16 unbekannte Sensoren, ist sie voll, fällt der älteste heraus.
+`REQ` startet das Anlernen für `Seconds` (Vorgabe 60, höchstens 600, 0 = Stopp). Währenddessen läuft der Scan ohne Filter, danach setzt sich der Filter von selbst wieder. `IND` kommt bei jedem neuen unbekannten Sensor und am Ende des Anlernens. `GET` mit Index liefert `Count`, `ID`, `Pressure`, `Battery` und `RSSI`. `Pressure` ist der Überdruck in Pa gegenüber der Umgebung. `Battery` ist bei Clover 0..100 %. Bei Sysgration steht sie auf 255 (kein Batteriestand gesendet), bei einem Batteriefehler des Sensors auf 0. In der Anlernliste stehen höchstens 16 unbekannte Sensoren, ist sie voll, fällt der älteste heraus.
 
 Grenzen: Zusammen mit `TPMS_SENSOR` höchstens 8 TPMS-Bausteine mit `IND`, darüber meldet `STATUS` „more than 8 TPMS FBs with IND“.
 
@@ -52,7 +52,7 @@ Die Angaben stammen von der Firmware-Entwicklung. Der Baustein ist entwickelt, d
 -   **Count** (Typ: `USINT`): Number of unknown sensors
 -   **ID** (Typ: `STRING`): Label of the sensor, 6 hex digits
 -   **Pressure** (Typ: `UDINT`): Pressure in Pa relative to the ambient
--   **Battery** (Typ: `USINT`): Battery 0..100 %
+-   **Battery** (Typ: `USINT`): Battery 0..100 %, 255 = not sent, 0 = failure
 -   **RSSI** (Typ: `SINT`): Signal strength in dBm
 
 ### **Adapter (Sockets)**

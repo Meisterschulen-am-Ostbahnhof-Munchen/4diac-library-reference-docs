@@ -12,7 +12,7 @@ Package: `logiBUS::tpms`
 
 ## Behavior
 
-`REQ` starts learning for `Seconds` (default 60, at most 600, 0 = stop). During that time the scan runs without a filter, afterwards the filter is set again automatically. `IND` comes for every new unknown sensor and at the end of learning. `GET` with an index returns `Count`, `ID`, `Pressure`, `Battery` and `RSSI`. The learning list holds at most 16 unknown sensors, when it is full the oldest one drops out.
+`REQ` starts learning for `Seconds` (default 60, at most 600, 0 = stop). During that time the scan runs without a filter, afterwards the filter is set again automatically. `IND` comes for every new unknown sensor and at the end of learning. `GET` with an index returns `Count`, `ID`, `Pressure`, `Battery` and `RSSI`. `Pressure` is the gauge pressure in Pa relative to ambient. For Clover `Battery` is 0..100 %. For Sysgration it is 255 (no battery level sent), on a battery fault of the sensor it is 0. The learning list holds at most 16 unknown sensors, when it is full the oldest one drops out.
 
 Limits: together with `TPMS_SENSOR` at most 8 TPMS blocks with `IND`, beyond that `STATUS` reports "more than 8 TPMS FBs with IND".
 
@@ -52,7 +52,7 @@ The statements come from the firmware development. The block is developed, the E
 -   **Count** (Type: `USINT`): Number of unknown sensors
 -   **ID** (Type: `STRING`): Label of the sensor, 6 hex digits
 -   **Pressure** (Type: `UDINT`): Pressure in Pa relative to the ambient
--   **Battery** (Type: `USINT`): Battery 0..100 %
+-   **Battery** (Type: `USINT`): Battery 0..100 %, 255 = not sent, 0 = failure
 -   **RSSI** (Type: `SINT`): Signal strength in dBm
 
 ### **Adapters (sockets)**
