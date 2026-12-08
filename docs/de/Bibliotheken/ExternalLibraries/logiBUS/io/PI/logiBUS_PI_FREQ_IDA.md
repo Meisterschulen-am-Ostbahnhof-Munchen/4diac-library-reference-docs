@@ -8,7 +8,7 @@
 
 **Mindest-Firmware:** Die neue `logiBUS_io`-ELF braucht die Firmware-Symbole `elf_isr_gpio_period`, `elf_isr_gpio_period_init` und `elf_isr_gpio_period_read`. Mit `v0.27-alpha-b-290-gb8d76719` lädt sie deshalb nicht mehr. Die passende Firmware ist `v0.27-alpha-b-294-gd40aa7d6` oder neuer. Die Bibliothek bleibt bei Version 3.3.0, ab dem nächsten Release braucht also auch `logiBUS_io` 3.3.0 die neue Firmware. Dieser Stand ist auf Hardware nicht getestet. Die ELFs sind laut Firmware-Entwicklung gebaut, von mir nicht geprüft.
 
-**Hinweis (APIXON Node-ISO 20, ESP32-P4):** `logiBUS_PI_FREQ_IDA` vorerst nur an `I1`/`I2` verwenden. Die Untersuchung läuft noch.
+**Hinweis (kommt mit der nächsten `logiBUS_io`-ELF, laut Firmware-Entwicklung, von mir nicht geprüft):** Bei `logiBUS_PI_FREQ_IDA` schaltet die Firmware die Pad-Hysterese (Schmitt-Trigger) des Eingangspins ein. Das geht auf Chips, die sie haben: ESP32-P4 und ESP32-S31. Der ESP32-S3 hat keine, dort ändert sich nichts. Gedacht ist das für langsame Flanken, etwa durch einen Kondensator am Eingang. `logiBUS_PI_SLOW_ID` bleibt bewusst ohne Hysterese.
 
 ![logiBUS_PI_FREQ_IDA](./logiBUS_PI_FREQ_IDA.svg)
 
@@ -19,8 +19,10 @@
 - Gezählt wird die steigende Flanke.
 - Die Frequenz ergibt sich aus: Flanken geteilt durch die Zeit von der letzten Flanke der vorigen Messung bis zur letzten Flanke der aktuellen Messung. Dadurch gibt es keinen Fehler von ±1 Impuls.
 - Kommen keine Flanken mehr, sinkt der Wert höchstens auf 1/(Zeit seit der letzten Flanke). Bei Stillstand fällt er also schnell und ohne Sprung.
-- Nach dem Start oder nach einem Timeout legt die erste Flanke nur den Bezug fest. Einen Wert gibt es ab der zweiten Flanke.
+- Nach dem Start legt die erste Flanke nur den Bezug fest. Einen Wert gibt es ab der zweiten Flanke.
 - Nach `Timeout` Millisekunden ohne Flanke meldet der Baustein 0 Hz.
+- **Neu mit der nächsten ELF (laut Firmware-Entwicklung, von mir nicht geprüft):** Nach dem Timeout bleibt der Bezug erhalten. Die nächste Flanke liefert sofort wieder einen Wert, wenn sie weniger als 2 × `Timeout` nach der vorigen gemessenen Flanke kommt. Kommt sie später, gilt das als Stillstand, und die erste Flanke startet nur eine neue Messung. Bisher legte die erste Flanke nach jedem Timeout nur den Bezug fest.
+- Empfehlung: `Timeout` mindestens 2 × die längste erwartete Periode. Die tiefste messbare Frequenz ist etwa 1/`Timeout`.
 
 Der Baustein ergänzt die Zähler: [`logiBUS_PI_ID`](logiBUS_PI_ID.md) und [`logiBUS_PI_SLOW_ID`](logiBUS_PI_SLOW_ID.md) liefern einen Zählerstand, `logiBUS_PI_FREQ_IDA` liefert eine Frequenz.
 
