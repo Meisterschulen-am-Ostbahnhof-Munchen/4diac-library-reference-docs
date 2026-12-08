@@ -8,7 +8,7 @@
 
 **Minimum firmware:** The new `logiBUS_io` ELF needs the firmware symbols `elf_isr_gpio_period`, `elf_isr_gpio_period_init` and `elf_isr_gpio_period_read`. It therefore no longer loads on `v0.27-alpha-b-290-gb8d76719`. The matching firmware is `v0.27-alpha-b-294-gd40aa7d6` or newer. The library stays at version 3.3.0, so from the next release `logiBUS_io` 3.3.0 also needs the new firmware. This state is not tested on hardware. According to the firmware development the ELFs are built, not verified by me.
 
-**Note (APIXON Node-ISO 20, ESP32-P4):** for now use `logiBUS_PI_FREQ_ID` only on `I1`/`I2`. Observations of the firmware development, not verified by me: on `I1`/`I2` the values are accurate, on `I3`-`I8` (with 100 nF at the input) they are not. The investigation is still going on.
+**Note (APIXON Node-ISO 20, ESP32-P4):** for now use `logiBUS_PI_FREQ_ID` only on `I1`/`I2`. The investigation is still going on.
 
 ![logiBUS_PI_FREQ_ID](./logiBUS_PI_FREQ_ID.svg)
 
